@@ -1,0 +1,27 @@
+---
+
+- hosts: app
+  become: yes
+
+  tasks:
+   - name: Nginx Install
+     apt:
+       name: nginx
+       state: present
+       update_cache: yes
+   - name: Create file /tmp/hello.txt with text
+     copy:
+       dest: /var/www/html/index.html
+       content: "Hello from Ansible!\nThis is a test file."
+       owner: root
+       group: root
+       mode: '0644'
+   - name: Restart nginx
+     service:
+       name: nginx
+       state: restarted
+   - name: Start nginx
+     service:
+       name: nginx
+       state: started
+       enabled: yes
